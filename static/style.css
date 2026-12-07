@@ -217,6 +217,7 @@ button{cursor:pointer}
   color:var(--gold);
   opacity:.75;
 }
+
 .eyebrow{
   display:inline-flex;
   align-items:center;
