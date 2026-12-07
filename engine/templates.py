@@ -33,6 +33,199 @@ from engine.mockups import (
 )
 
 
+def _render_carousel_cover(ctx: dict) -> Image.Image:
+    """Template Feed Baru 01: Editorial Carousel Cover bergaya sampul majalah."""
+    W, H, sy, MARGIN, CONTENT_W = ctx["W"], ctx["H"], ctx["sy"], ctx["MARGIN"], ctx["CONTENT_W"]
+    canvas = ctx["custom_canvas"] if ctx["custom_canvas"] else Image.new("RGBA", (W, H), PAL_SAND)
+    draw = ImageDraw.Draw(canvas)
+
+    draw.rounded_rectangle((40, 40, W - 40, H - 40), radius=24, fill=PAL_ALABASTER, outline=PAL_TAUPE_LINE, width=2)
+
+    cy = int(78 * sy)
+    badge = (ctx.get("slide_badge") or "EDITION 01").upper()
+    draw.text((MARGIN + 16, cy), f"{ctx['brand_name'].upper()}  //  {badge}", font=get_font(18, bold=True), fill=PAL_OLIVE)
+    stat_tag = (ctx.get("stat_val") or "05 SLIDES").upper()
+    sw = draw.textbbox((0, 0), stat_tag, font=get_font(17, bold=True))[2]
+    draw.text((W - MARGIN - 16 - sw, cy), stat_tag, font=get_font(17, bold=True), fill=PAL_UMBER)
+    cy += 48
+
+    draw.line([(MARGIN + 16, cy), (W - MARGIN - 16, cy)], fill=PAL_TAUPE_LINE, width=2)
+    cy += int(34 * sy)
+
+    f_head = get_font(62 if ctx["aspect_ratio"] == "1:1" else 70, bold=True, serif=True)
+    for line in wrap_text(draw, ctx["headline"], f_head, CONTENT_W - 32)[:4]:
+        draw.text((MARGIN + 16, cy), line, font=f_head, fill=PAL_INK)
+        lb = draw.textbbox((0, 0), line, font=f_head)
+        cy += (lb[3] - lb[1]) + 12
+    cy += 18
+
+    if ctx["subheadline"].strip():
+        f_sub = get_font(23)
+        for sline in wrap_text(draw, ctx["subheadline"], f_sub, CONTENT_W - 32)[:2]:
+            draw.text((MARGIN + 16, cy), sline, font=f_sub, fill=PAL_UMBER)
+            sb = draw.textbbox((0, 0), sline, font=f_sub)
+            cy += (sb[3] - sb[1]) + 8
+
+    footer_y = H - int(112 * sy)
+    raw_idx = [x.strip() for x in ctx.get("extra_items", "").split("\n") if x.strip()]
+    if raw_idx:
+        box_h = min(260, max(150, (footer_y - cy - 42)))
+        by = footer_y - box_h - 24
+        draw.rounded_rectangle((MARGIN + 16, by, W - MARGIN - 16, by + box_h), radius=16, fill=PAL_SAND, outline=PAL_TAUPE_LINE, width=1)
+        iy = by + 20
+        draw.text((MARGIN + 38, iy), "RINGKASAN PEMBAHASAN", font=get_font(15, bold=True), fill=PAL_OLIVE)
+        iy += 30
+        for idx, pt in enumerate(raw_idx[:3]):
+            line_txt = f"0{idx + 1}  —  {pt}"
+            for wl in wrap_text(draw, line_txt, get_font(19, bold=True), CONTENT_W - 88)[:1]:
+                draw.text((MARGIN + 38, iy), wl, font=get_font(19, bold=True), fill=PAL_INK)
+            iy += 34
+
+    draw.line([(MARGIN + 16, footer_y), (W - MARGIN - 16, footer_y)], fill=PAL_TAUPE_LINE, width=2)
+    draw_domain_watermark(draw, ctx["domain_label"], None, MARGIN + 16, footer_y + 22, PAL_UMBER)
+    cta_lbl = (ctx["cta_text"].strip() or "Geser untuk Membaca") + "  →"
+    cw = draw.textbbox((0, 0), cta_lbl, font=get_font(19, bold=True))[2]
+    draw.text((W - MARGIN - 16 - cw, footer_y + 20), cta_lbl, font=get_font(19, bold=True), fill=PAL_OLIVE)
+    return canvas
+
+
+def _render_editorial_quote(ctx: dict) -> Image.Image:
+    """Template Feed Baru 02: Manifesto & Quote Card untuk membangun otoritas agensi."""
+    W, H, sy, MARGIN, CONTENT_W = ctx["W"], ctx["H"], ctx["sy"], ctx["MARGIN"], ctx["CONTENT_W"]
+    canvas = ctx["custom_canvas"] if ctx["custom_canvas"] else Image.new("RGBA", (W, H), PAL_SAND)
+    draw = ImageDraw.Draw(canvas)
+
+    cy = int(68 * sy)
+    badge = (ctx.get("slide_badge") or "AGENCY MANIFESTO").upper()
+    draw_spaced_centered_text(draw, f"{ctx['brand_name'].upper()}  •  {badge}", W // 2, cy, get_font(18, bold=True), PAL_OLIVE, tracking=5)
+    cy += 48
+
+    card_top = cy + 12
+    card_bot = H - int(118 * sy)
+    draw.rounded_rectangle((MARGIN, card_top, W - MARGIN, card_bot), radius=24, fill=PAL_ALABASTER, outline=PAL_TAUPE_LINE, width=2)
+
+    iy = card_top + int(42 * sy)
+    draw.text((MARGIN + 46, iy), "“", font=get_font(96, bold=True, serif=True), fill=PAL_OLIVE)
+    iy += 78
+
+    f_quote = get_font(42 if ctx["aspect_ratio"] == "1:1" else 48, bold=True, serif=True)
+    for line in wrap_text(draw, ctx["headline"], f_quote, CONTENT_W - 92)[:5]:
+        draw.text((MARGIN + 46, iy), line, font=f_quote, fill=PAL_INK)
+        lb = draw.textbbox((0, 0), line, font=f_quote)
+        iy += (lb[3] - lb[1]) + 12
+
+    iy += 20
+    draw.line([(MARGIN + 46, iy), (MARGIN + 166, iy)], fill=PAL_OLIVE, width=3)
+    iy += 24
+
+    if ctx["subheadline"].strip():
+        f_sub = get_font(22)
+        for sline in wrap_text(draw, ctx["subheadline"], f_sub, CONTENT_W - 92)[:3]:
+            draw.text((MARGIN + 46, iy), sline, font=f_sub, fill=PAL_UMBER)
+            sb = draw.textbbox((0, 0), sline, font=f_sub)
+            iy += (sb[3] - sb[1]) + 8
+
+    sig_y = card_bot - 58
+    draw.text((MARGIN + 46, sig_y), f"— {ctx['brand_name'].upper()}  |  WEBSITE DEVELOPER AGENCY", font=get_font(16, bold=True), fill=PAL_OLIVE)
+
+    draw_domain_watermark(draw, ctx["domain_label"], W // 2, None, H - int(66 * sy), PAL_UMBER)
+    return canvas
+
+
+def _render_case_study(ctx: dict) -> Image.Image:
+    """Template Feed Baru 03: B2B Case Study Sheet (Tantangan vs Eksekusi + Preview)."""
+    W, H, sy, MARGIN, CONTENT_W = ctx["W"], ctx["H"], ctx["sy"], ctx["MARGIN"], ctx["CONTENT_W"]
+    canvas = ctx["custom_canvas"] if ctx["custom_canvas"] else Image.new("RGBA", (W, H), PAL_SAND)
+    draw = ImageDraw.Draw(canvas)
+
+    cy = int(50 * sy)
+    badge = (ctx.get("slide_badge") or "CASE STUDY 01").upper()
+    draw.text((MARGIN, cy), f"{ctx['brand_name'].upper()}  //  {badge}", font=get_font(18, bold=True), fill=PAL_OLIVE)
+    draw_domain_watermark(draw, ctx["domain_label"], None, W - MARGIN - 205, cy, PAL_UMBER)
+    cy += 40
+
+    f_head = get_font(46 if ctx["aspect_ratio"] == "1:1" else 52, bold=True, serif=True)
+    for line in wrap_text(draw, ctx["headline"], f_head, CONTENT_W)[:2]:
+        draw.text((MARGIN, cy), line, font=f_head, fill=PAL_INK)
+        lb = draw.textbbox((0, 0), line, font=f_head)
+        cy += (lb[3] - lb[1]) + 8
+    cy += 16
+
+    raw_parts = [x.strip() for x in ctx.get("extra_items", "").split("\n") if x.strip()]
+    chal_txt = raw_parts[0] if len(raw_parts) >= 1 else "Portofolio proyek tersebar di banyak PDF & unggahan lama sehingga calon klien sulit menilai spesialisasi studio."
+    sol_txt = raw_parts[1] if len(raw_parts) >= 2 else "Membangun website editorial responsif dengan galeri proyek terkurasi & tombol konsultasi langsung ke WhatsApp."
+
+    gap = 16
+    col_w = (CONTENT_W - gap) // 2
+    box_h = 176
+    draw.rounded_rectangle((MARGIN, cy, MARGIN + col_w, cy + box_h), radius=16, fill=PAL_STONE, outline=PAL_TAUPE_LINE, width=2)
+    draw.text((MARGIN + 22, cy + 18), "01 / TANTANGAN AWAL", font=get_font(15, bold=True), fill=PAL_TERRA)
+    ty = cy + 46
+    for l in wrap_text(draw, chal_txt, get_font(18), col_w - 44)[:4]:
+        draw.text((MARGIN + 22, ty), l, font=get_font(18), fill=PAL_UMBER)
+        ty += 26
+
+    rx = MARGIN + col_w + gap
+    draw.rounded_rectangle((rx, cy, rx + col_w, cy + box_h), radius=16, fill=PAL_ALABASTER, outline=PAL_OLIVE, width=2)
+    draw.text((rx + 22, cy + 18), "02 / EKSEKUSI ZIGFT", font=get_font(15, bold=True), fill=PAL_OLIVE)
+    ty = cy + 46
+    for l in wrap_text(draw, sol_txt, get_font(18, bold=True), col_w - 44)[:4]:
+        draw.text((rx + 22, ty), l, font=get_font(18, bold=True), fill=PAL_INK)
+        ty += 26
+
+    cy += box_h + 20
+    cta_y = H - int(90 * sy)
+    draw_cta_pill(canvas, ctx["cta_text"], W // 2, None, cta_y, PAL_INK, PAL_OFFWHITE, height=60)
+
+    avail_h = max((cta_y - 22) - cy, 240)
+    viewport = render_clean_viewport(
+        ctx["desktop_bytes"], CONTENT_W, avail_h, domain_label=ctx["domain_label"], show_chrome=True
+    )
+    canvas.paste(viewport, (MARGIN, cy), viewport)
+    return canvas
+
+
+def _render_stat_insight(ctx: dict) -> Image.Image:
+    """Template Feed Baru 04: Authority Data & Stat Card dengan sorotan metrik besar."""
+    W, H, sy, MARGIN, CONTENT_W = ctx["W"], ctx["H"], ctx["sy"], ctx["MARGIN"], ctx["CONTENT_W"]
+    canvas = ctx["custom_canvas"] if ctx["custom_canvas"] else Image.new("RGBA", (W, H), PAL_SAND)
+    draw = ImageDraw.Draw(canvas)
+
+    cy = int(56 * sy)
+    badge = (ctx.get("slide_badge") or "DIGITAL BENCHMARK").upper()
+    draw.text((MARGIN, cy), f"{ctx['brand_name'].upper()}  •  {badge}", font=get_font(18, bold=True), fill=PAL_OLIVE)
+    cy += 48
+
+    stat_box_h = int(280 * sy)
+    draw.rounded_rectangle((MARGIN, cy, W - MARGIN, cy + stat_box_h), radius=22, fill=PAL_INK, outline=PAL_OLIVE, width=2)
+    stat_str = (ctx.get("stat_val") or "3 Detik").strip()
+    s_size = 112 if len(stat_str) <= 7 else 84
+    f_stat = get_font(s_size, bold=True, serif=True)
+    sb = draw.textbbox((0, 0), stat_str, font=f_stat)
+    draw.text(((W - (sb[2] - sb[0])) // 2, cy + (stat_box_h - (sb[3] - sb[1])) // 2 - 12), stat_str, font=f_stat, fill=PAL_SAND)
+    cy += stat_box_h + 30
+
+    f_head = get_font(46 if ctx["aspect_ratio"] == "1:1" else 52, bold=True, serif=True)
+    for line in wrap_text(draw, ctx["headline"], f_head, CONTENT_W)[:3]:
+        draw.text((MARGIN, cy), line, font=f_head, fill=PAL_INK)
+        lb = draw.textbbox((0, 0), line, font=f_head)
+        cy += (lb[3] - lb[1]) + 10
+    cy += 14
+
+    if ctx["subheadline"].strip():
+        f_sub = get_font(22)
+        for sline in wrap_text(draw, ctx["subheadline"], f_sub, CONTENT_W)[:3]:
+            draw.text((MARGIN, cy), sline, font=f_sub, fill=PAL_UMBER)
+            sb = draw.textbbox((0, 0), sline, font=f_sub)
+            cy += (sb[3] - sb[1]) + 8
+
+    dom_y = H - int(36 * sy)
+    draw_domain_watermark(draw, ctx["domain_label"], W // 2, None, dom_y, PAL_OLIVE)
+    cta_y = dom_y - int(74 * sy)
+    draw_cta_pill(canvas, ctx["cta_text"], W // 2, None, cta_y, PAL_INK, PAL_OFFWHITE, height=62)
+    return canvas
+
+
 def _render_editorial_arch(ctx: dict) -> Image.Image:
     W, H, sy = ctx["W"], ctx["H"], ctx["sy"]
     marble_top_y = int(685 * sy)
@@ -830,6 +1023,10 @@ def _render_highlight_cover(ctx: dict) -> Image.Image:
 
 
 TEMPLATE_REGISTRY = {
+    "carousel_cover": _render_carousel_cover,
+    "editorial_quote": _render_editorial_quote,
+    "case_study": _render_case_study,
+    "stat_insight": _render_stat_insight,
     "editorial_arch": _render_editorial_arch,
     "obsidian_studio": _render_obsidian_studio,
     "blueprint_grid": _render_blueprint_grid,
@@ -871,7 +1068,7 @@ def generate_ad_template(**kwargs) -> io.BytesIO:
         "custom_canvas": custom_canvas,
     }
 
-    renderer = TEMPLATE_REGISTRY.get(kwargs.get("template_id", ""), _render_highlight_cover)
+    renderer = TEMPLATE_REGISTRY.get(kwargs.get("template_id", ""), _render_carousel_cover)
     canvas = renderer(ctx)
 
     grain_level = float(kwargs.get("grain_level", 0.0))
