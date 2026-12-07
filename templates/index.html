@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZIGFT Studio — Social &amp; Ad Creative SaaS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>ZIGFT Studio — Multi-Studio &amp; Agency Creative OS</title>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap](https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap)" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -16,296 +16,599 @@
       <div class="logo-mark">Z</div>
       <div class="brand-wrap">
         <span class="brand-name">ZIGFT Studio</span>
-        <span class="badge-ver">Modular v7.0</span>
+        <span class="badge-ver">OS v8.0</span>
       </div>
     </div>
 
     <nav class="nav-tabs" aria-label="Menu Utama">
-      <button type="button" class="nav-tab active" data-view="composer" onclick="switchView('composer')">Studio Composer</button>
-      <button type="button" class="nav-tab" data-view="catalog" onclick="switchView('catalog')">Katalog 14 Template</button>
-      <button type="button" class="nav-tab" data-view="biokit" onclick="switchView('biokit')">IG Bio &amp; Caption Kit</button>
+      <button type="button" class="nav-tab {{ 'active' if active_view == 'dashboard' else '' }}" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+      <button type="button" class="nav-tab {{ 'active' if active_view == 'feed' else '' }}" data-view="feed" onclick="switchView('feed')">Feed Studio</button>
+      <button type="button" class="nav-tab {{ 'active' if active_view == 'ads' else '' }}" data-view="ads" onclick="switchView('ads')">Ads Studio</button>
+      <button type="button" class="nav-tab {{ 'active' if active_view == 'catalog' else '' }}" data-view="catalog" onclick="switchView('catalog')">Katalog (18)</button>
+      <button type="button" class="nav-tab {{ 'active' if active_view == 'biokit' else '' }}" data-view="biokit" onclick="switchView('biokit')">IG Agency Kit</button>
+      <button type="button" class="nav-tab {{ 'active' if active_view == 'settings' else '' }}" data-view="settings" onclick="switchView('settings')">Settings</button>
     </nav>
 
     <div class="nav-right">
-      <div class="pill-status"><span class="dot"></span><span>VERCEL SERVERLESS READY</span></div>
-      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Buka Menu" onclick="toggleDrawer()">
+      <div class="pill-status"><span class="dot"></span><span>WEBSITE DEVELOPER AGENCY</span></div>
+      <button type="button" class="hamburger" aria-label="Buka Menu" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
-    <button type="button" class="mobile-nav-btn active" data-view="composer" onclick="switchView('composer');toggleDrawer()">
-      <span>1. Studio Composer (Editor &amp; Preview)</span><span>→</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view="catalog" onclick="switchView('catalog');toggleDrawer()">
-      <span>2. Katalog 14 Template Postingan</span><span>→</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view="biokit" onclick="switchView('biokit');toggleDrawer()">
-      <span>3. IG Bio &amp; Caption Kit</span><span>→</span>
-    </button>
+    <button type="button" class="mobile-nav-btn {{ 'active' if active_view == 'dashboard' else '' }}" data-view="dashboard" onclick="switchView('dashboard');toggleDrawer()"><span>01. Dashboard &amp; Statistik Render</span><span>→</span></button>
+    <button type="button" class="mobile-nav-btn {{ 'active' if active_view == 'feed' else '' }}" data-view="feed" onclick="switchView('feed');toggleDrawer()"><span>02. Feed Studio (Organik &amp; Carousel)</span><span>→</span></button>
+    <button type="button" class="mobile-nav-btn {{ 'active' if active_view == 'ads' else '' }}" data-view="ads" onclick="switchView('ads');toggleDrawer()"><span>03. Ads Studio (Meta Ads B2B)</span><span>→</span></button>
+    <button type="button" class="mobile-nav-btn {{ 'active' if active_view == 'catalog' else '' }}" data-view="catalog" onclick="switchView('catalog');toggleDrawer()"><span>04. Katalog 18 Template</span><span>→</span></button>
+    <button type="button" class="mobile-nav-btn {{ 'active' if active_view == 'biokit' else '' }}" data-view="biokit" onclick="switchView('biokit');toggleDrawer()"><span>05. IG Agency Kit</span><span>→</span></button>
+    <button type="button" class="mobile-nav-btn {{ 'active' if active_view == 'settings' else '' }}" data-view="settings" onclick="switchView('settings');toggleDrawer()"><span>06. Settings (Storage &amp; AI Agent)</span><span>→</span></button>
   </div>
 
   <main class="shell">
 
-    <div id="view-composer" class="view-section active">
+    <!-- 01. DASHBOARD -->
+    <div id="view-dashboard" class="view-section {{ 'active' if active_view == 'dashboard' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Content &amp; Ads Engine</div>
-          <h1>ZIGFT Post &amp; Ad Composer</h1>
-          <p>Seluruh 14 template menggunakan identitas editorial Warm Sand &amp; Charcoal yang seragam.</p>
+          <div class="eyebrow">Agency Command Center</div>
+          <h1>Dashboard Produksi Konten</h1>
+          <p>Pantau jumlah render, akses hasil render terakhir Feed &amp; Ads, serta status integrasi AI &amp; Storage.</p>
         </div>
-        <div class="spec-pill">14 TEMPLATES · 4:5 (1080×1350) &amp; 1:1 (1080×1080)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-ai" onclick="switchView('feed')">+ Buat Konten Feed</button>
+          <button type="button" class="btn-copy" onclick="switchView('ads')">+ Buat Materi Ads</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Render</div>
+          <div class="stat-value" id="statTotal" data-server="{{ stats.total }}">{{ stats.total }}</div>
+          <div class="stat-sub">Semua aset PNG HD</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Feed Organik</div>
+          <div class="stat-value" id="statFeed" data-server="{{ stats.feed }}">{{ stats.feed }}</div>
+          <div class="stat-sub">12 Template Editorial</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Paid Meta Ads</div>
+          <div class="stat-value" id="statAds" data-server="{{ stats.ads }}">{{ stats.ads }}</div>
+          <div class="stat-sub">6 Template Konversi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Integrasi Sistem</div>
+          <div class="stat-value" style="font-size:15px;margin:10px 0 6px" id="dashAiStatus">BELUM DIKONFIGURASI</div>
+          <div class="stat-sub" id="dashStorageStatus">LOCAL /TMP CACHE</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Renderan Terakhir (Feed &amp; Ads)</span><span class="panel-note">READY TO DOWNLOAD</span></div>
+          <div class="panel-body">
+            <div class="recent-cards">
+              <div class="recent-item">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="cat-tag">FEED STUDIO</span>
+                  <span class="panel-note">{{ feed.template_id|upper }}</span>
+                </div>
+                <div class="recent-thumb"><img src="data:image/png;base64,{{ feed_b64 }}" alt="Last Feed Render"></div>
+                <div style="display:flex;gap:8px">
+                  <a class="btn-use" style="text-align:center;text-decoration:none" href="data:image/png;base64,{{ feed_b64 }}" download="zigft-feed-{{ feed_slug }}.png">Unduh PNG</a>
+                  <button type="button" class="btn-copy" onclick="switchView('feed')">Edit</button>
+                </div>
+              </div>
+
+              <div class="recent-item">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span class="cat-tag">ADS STUDIO</span>
+                  <span class="panel-note">{{ ads.template_id|upper }}</span>
+                </div>
+                <div class="recent-thumb"><img src="data:image/png;base64,{{ ads_b64 }}" alt="Last Ads Render"></div>
+                <div style="display:flex;gap:8px">
+                  <a class="btn-use" style="text-align:center;text-decoration:none" href="data:image/png;base64,{{ ads_b64 }}" download="zigft-ads-{{ ads_slug }}.png">Unduh PNG</a>
+                  <button type="button" class="btn-copy" onclick="switchView('ads')">Edit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Riwayat Aktivitas Render</span><span class="panel-note">LOG TERBARU</span></div>
+          <div class="panel-body">
+            <div class="history-list" id="dashLogList">
+              {% if stats.history %}
+                {% for item in stats.history %}
+                <div class="hist-row">
+                  <div>
+                    <div style="font-size:12px;font-weight:650">{{ item.headline }}</div>
+                    <div style="font:10px Geist Mono,monospace;color:var(--muted)">{{ item.template_id|upper }} · {{ item.time }}</div>
+                  </div>
+                  <span class="hist-badge">{{ item.studio }}</span>
+                </div>
+                {% endfor %}
+              {% else %}
+                <div class="copy-box" style="margin:0">Belum ada riwayat render baru pada sesi ini. Mulai buat desain di menu Feed Studio atau Ads Studio.</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02. FEED STUDIO -->
+    <div id="view-feed" class="view-section {{ 'active' if active_view == 'feed' else '' }}">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Organic Editorial Engine</div>
+          <h1>Feed Studio (@zigftstudio)</h1>
+          <p>Fokus pada konten feed edukasi, carousel cover, studi kasus, dan otoritas agensi.</p>
+        </div>
+        <div class="spec-pill">12 FEED TEMPLATES · 4:5 &amp; 1:1</div>
       </div>
 
       <div class="workspace">
         <section class="panel">
           <div class="panel-head">
-            <span class="panel-title">Konfigurasi Konten &amp; Desain</span>
-            <span class="panel-note" id="presetStatus">READY</span>
+            <span class="panel-title">Editor Konten Feed Organik</span>
+            <span class="panel-note" id="feedStatus">READY</span>
           </div>
           <div class="panel-body">
-            <form id="composerForm" method="POST" enctype="multipart/form-data">
+            <form id="feedForm" method="POST" enctype="multipart/form-data">
               <input type="hidden" name="session_id" value="{{ session_id }}">
-              <input type="hidden" id="niche_id" name="niche_id" value="{{ form.niche_id }}">
-              <input type="hidden" id="pricing_mode" name="pricing_mode" value="{{ form.pricing_mode }}">
-              <input type="hidden" id="creative_type" name="creative_type" value="{{ form.creative_type }}">
+              <input type="hidden" name="studio_mode" value="feed">
+              <input type="hidden" name="active_view" value="feed">
+              <input type="hidden" id="feed_preset_key" name="feed_preset_key" value="{{ feed.preset_key }}">
+              <input type="hidden" name="feed_pricing_mode" value="{{ feed.pricing_mode }}">
 
               <section class="section">
-                <div class="section-head"><span class="step">01</span><h2>Pilih Lini Bisnis Klien</h2><span>4 Niche Utama</span></div>
-                <div class="niche-grid">
-                  <button type="button" id="btn-arsitek" class="niche-card {{ 'active' if form.niche_id == 'arsitek' else '' }}" onclick="applyBusinessPreset('arsitek')">
-                    <div class="niche-top"><span class="niche-title">01. Biro Arsitek</span><span class="niche-price">Rp2,5–9,5 jt</span></div>
-                    <div class="niche-desc">Paket 1, 5, hingga 8 halaman</div>
-                  </button>
-                  <button type="button" id="btn-interior" class="niche-card {{ 'active' if form.niche_id == 'interior' else '' }}" onclick="applyBusinessPreset('interior')">
-                    <div class="niche-top"><span class="niche-title">02. Desain Interior</span><span class="niche-price">Rp2,5–9,5 jt</span></div>
-                    <div class="niche-desc">Portfolio studio &amp; kontraktor</div>
-                  </button>
-                  <button type="button" id="btn-wo" class="niche-card {{ 'active' if form.niche_id == 'wo' else '' }}" onclick="applyBusinessPreset('wo')">
-                    <div class="niche-top"><span class="niche-title">03. Wedding Organizer</span><span class="niche-price">Rp350.000</span></div>
-                    <div class="niche-desc">Landing page kilat terima beres</div>
-                  </button>
-                  <button type="button" id="btn-furnitur" class="niche-card {{ 'active' if form.niche_id == 'furnitur' else '' }}" onclick="applyBusinessPreset('furnitur')">
-                    <div class="niche-top"><span class="niche-title">04. Vendor Furnitur</span><span class="niche-price">Rp350.000</span></div>
-                    <div class="niche-desc">Katalog &amp; showcase produk kilat</div>
-                  </button>
+                <div class="section-head"><span class="step">01</span><h2>Preset Konten Feed (Baru &amp; Utama)</h2><span>Klik untuk Ganti</span></div>
+                <div class="format-grid">
+                  <button type="button" class="format-card" data-preset="carousel_cover" onclick="applyFeedPreset('carousel_cover')"><b>Carousel Cover ★</b><small>Sampul majalah + daftar isi</small></button>
+                  <button type="button" class="format-card" data-preset="manifesto" onclick="applyFeedPreset('manifesto')"><b>Manifesto Quote ★</b><small>Pernyataan otoritas agensi</small></button>
+                  <button type="button" class="format-card" data-preset="case_study" onclick="applyFeedPreset('case_study')"><b>Case Study Sheet ★</b><small>Tantangan vs eksekusi web</small></button>
+                  <button type="button" class="format-card" data-preset="stat_insight" onclick="applyFeedPreset('stat_insight')"><b>Data &amp; Stat Card ★</b><small>Sorotan angka benchmark</small></button>
+                  <button type="button" class="format-card" data-preset="edu" onclick="applyFeedPreset('edu')"><b>Slide Isi Carousel</b><small>3 kartu poin insight</small></button>
+                  <button type="button" class="format-card" data-preset="features" onclick="applyFeedPreset('features')"><b>Standar Kualitas</b><small>3 metrik + 4 checklist</small></button>
+                  <button type="button" class="format-card" data-preset="pricelist" onclick="applyFeedPreset('pricelist')"><b>Price List Resmi</b><small>Daftar paket &amp; investasi</small></button>
+                  <button type="button" class="format-card" data-preset="process" onclick="applyFeedPreset('process')"><b>Alur Kerja (4 Step)</b><small>Tahapan dari brief ke live</small></button>
+                  <button type="button" class="format-card" data-preset="faq" onclick="applyFeedPreset('faq')"><b>FAQ / Tanya Jawab</b><small>Kartu Q&amp;A klien B2B</small></button>
+                  <button type="button" class="format-card" data-preset="testimoni" onclick="applyFeedPreset('testimoni')"><b>Client Showcase</b><small>Kutipan + preview desktop</small></button>
+                  <button type="button" class="format-card" data-preset="highlight" onclick="applyFeedPreset('highlight')"><b>Cover Sorotan 1:1</b><small>Medali profil Instagram</small></button>
                 </div>
               </section>
 
               <section class="section">
-                <div class="section-head"><span class="step">02</span><h2>Jenis Postingan (Organik &amp; Ads)</h2><span>Klik untuk Ganti</span></div>
-
-                <div class="sub-cat" style="margin-top:0;">Postingan Organik, Edukasi &amp; Branding</div>
-                <div class="format-grid">
-                  <button type="button" class="format-card" data-format="pricelist" onclick="applyCreative('pricelist')"><b>Price List Resmi</b><small>Daftar paket &amp; fitur</small></button>
-                  <button type="button" class="format-card" data-format="process" onclick="applyCreative('process')"><b>Alur Kerja / Order</b><small>4 tahapan pengerjaan</small></button>
-                  <button type="button" class="format-card" data-format="edu" onclick="applyCreative('edu')"><b>Carousel Edukasi</b><small>Slide tips &amp; insight</small></button>
-                  <button type="button" class="format-card" data-format="features" onclick="applyCreative('features')"><b>Keunggulan Kami</b><small>3 metrik + 4 checklist</small></button>
-                  <button type="button" class="format-card" data-format="faq" onclick="applyCreative('faq')"><b>FAQ / Tanya Jawab</b><small>Pertanyaan umum klien</small></button>
-                  <button type="button" class="format-card" data-format="promo_slot" onclick="applyCreative('promo_slot')"><b>Open Slot / Promo</b><small>Pengumuman slot proyek</small></button>
-                  <button type="button" class="format-card" data-format="testimoni" onclick="applyCreative('testimoni')"><b>Testimoni / Proof</b><small>Kutipan + preview web</small></button>
-                  <button type="button" class="format-card" data-format="highlight" onclick="applyCreative('highlight')"><b>Cover Sorotan IG</b><small>Medali 1:1 profil IG</small></button>
-                </div>
-
-                <div class="sub-cat">Postingan Promosi &amp; Meta Ads</div>
-                <div class="format-grid">
-                  <button type="button" class="format-card" data-format="portfolio" onclick="applyCreative('portfolio')"><b>Portfolio Ads</b><small>Monitor + tabel harga</small></button>
-                  <button type="button" class="format-card" data-format="problem" onclick="applyCreative('problem')"><b>Masalah vs Solusi</b><small>Tanpa web vs pakai web</small></button>
-                  <button type="button" class="format-card" data-format="cta" onclick="applyCreative('cta')"><b>Direct Offer CTA</b><small>Mockup HP + tombol bio</small></button>
-                </div>
-              </section>
-
-              <section class="section">
-                <div class="section-head"><span class="step">03</span><h2>Layout Visual &amp; Rasio</h2><span>14 Layout Seragam</span></div>
+                <div class="section-head"><span class="step">02</span><h2>Template Feed &amp; Rasio</h2><span>12 Layout</span></div>
                 <div class="fields">
                   <div class="field">
-                    <label>Pilih Template Visual</label>
-                    <select id="template_id" name="template_id" onchange="onTemplateChange()">
-                      <optgroup label="Template Konten Organik &amp; Profil">
-                        <option value="pricelist_board" {{ 'selected' if form.template_id == 'pricelist_board' else '' }}>Price List Board (Daftar Paket Editorial)</option>
-                        <option value="workflow_steps" {{ 'selected' if form.template_id == 'workflow_steps' else '' }}>Workflow Steps (4 Langkah Cara Order)</option>
-                        <option value="carousel_edu" {{ 'selected' if form.template_id == 'carousel_edu' else '' }}>Carousel Edukasi (Slide Insight)</option>
-                        <option value="feature_checklist" {{ 'selected' if form.template_id == 'feature_checklist' else '' }}>Feature Checklist (3 Metrik + 4 Keunggulan)</option>
-                        <option value="faq_board" {{ 'selected' if form.template_id == 'faq_board' else '' }}>FAQ Board (Kartu Tanya Jawab Q&amp;A)</option>
-                        <option value="announcement_promo" {{ 'selected' if form.template_id == 'announcement_promo' else '' }}>Open Slot / Promo (Kartu Pengumuman)</option>
-                        <option value="client_proof" {{ 'selected' if form.template_id == 'client_proof' else '' }}>Client Showcase (Testimoni + Preview)</option>
-                        <option value="highlight_cover" {{ 'selected' if form.template_id == 'highlight_cover' else '' }}>Cover Sorotan IG (Medali Editorial)</option>
+                    <label>Layout Visual Feed</label>
+                    <select id="feed_template_id" name="feed_template_id" onchange="onFeedTemplateChange()">
+                      <optgroup label="Template Baru Fokus Feed">
+                        <option value="carousel_cover" {{ 'selected' if feed.template_id == 'carousel_cover' else '' }}>Editorial Carousel Cover (Baru)</option>
+                        <option value="editorial_quote" {{ 'selected' if feed.template_id == 'editorial_quote' else '' }}>Manifesto &amp; Quote Card (Baru)</option>
+                        <option value="case_study" {{ 'selected' if feed.template_id == 'case_study' else '' }}>B2B Case Study Sheet (Baru)</option>
+                        <option value="stat_insight" {{ 'selected' if feed.template_id == 'stat_insight' else '' }}>Authority Data &amp; Stat Card (Baru)</option>
                       </optgroup>
-                      <optgroup label="Template Iklan &amp; Mockup Device">
-                        <option value="editorial_arch" {{ 'selected' if form.template_id == 'editorial_arch' else '' }}>Editorial Architectural (Monitor + Harga)</option>
-                        <option value="obsidian_studio" {{ 'selected' if form.template_id == 'obsidian_studio' else '' }}>Editorial Studio Showcase (Laptop 3D)</option>
-                        <option value="blueprint_grid" {{ 'selected' if form.template_id == 'blueprint_grid' else '' }}>Blueprint Spec Sheet (Full-Width Browser)</option>
-                        <option value="split_showcase" {{ 'selected' if form.template_id == 'split_showcase' else '' }}>Split Showcase (Checklist + iPhone)</option>
-                        <option value="before_after" {{ 'selected' if form.template_id == 'before_after' else '' }}>Masalah vs Solusi (Comparison Card)</option>
-                        <option value="gallery_frame" {{ 'selected' if form.template_id == 'gallery_frame' else '' }}>Architectural Gallery Frame</option>
+                      <optgroup label="Template Feed Standar">
+                        <option value="carousel_edu" {{ 'selected' if feed.template_id == 'carousel_edu' else '' }}>Carousel Edukasi (3 Kartu)</option>
+                        <option value="feature_checklist" {{ 'selected' if feed.template_id == 'feature_checklist' else '' }}>Feature Checklist (3 Metrik + 4 Poin)</option>
+                        <option value="pricelist_board" {{ 'selected' if feed.template_id == 'pricelist_board' else '' }}>Price List Board</option>
+                        <option value="workflow_steps" {{ 'selected' if feed.template_id == 'workflow_steps' else '' }}>Workflow Steps (4 Langkah)</option>
+                        <option value="faq_board" {{ 'selected' if feed.template_id == 'faq_board' else '' }}>FAQ Board (Q&amp;A)</option>
+                        <option value="client_proof" {{ 'selected' if feed.template_id == 'client_proof' else '' }}>Client Showcase (Testimoni)</option>
+                        <option value="announcement_promo" {{ 'selected' if feed.template_id == 'announcement_promo' else '' }}>Open Slot Announcement</option>
+                        <option value="highlight_cover" {{ 'selected' if feed.template_id == 'highlight_cover' else '' }}>Cover Sorotan IG (1:1)</option>
                       </optgroup>
                     </select>
                   </div>
                   <div class="field">
-                    <label>Rasio Kanvas Postingan</label>
-                    <select id="aspect_ratio" name="aspect_ratio" onchange="autoRenderIfEnabled()">
-                      <option value="4:5" {{ 'selected' if form.aspect_ratio == '4:5' else '' }}>4:5 · Feed Portrait (1080×1350)</option>
-                      <option value="1:1" {{ 'selected' if form.aspect_ratio == '1:1' else '' }}>1:1 · Square (1080×1080)</option>
+                    <label>Rasio Kanvas</label>
+                    <select id="feed_aspect_ratio" name="feed_aspect_ratio" onchange="autoRender('feed')">
+                      <option value="4:5" {{ 'selected' if feed.aspect_ratio == '4:5' else '' }}>4:5 · Feed Portrait (1080×1350)</option>
+                      <option value="1:1" {{ 'selected' if feed.aspect_ratio == '1:1' else '' }}>1:1 · Square (1080×1080)</option>
                     </select>
                   </div>
                 </div>
               </section>
 
               <section class="section">
-                <div class="section-head"><span class="step">04</span><h2>Teks, Poin Isi &amp; Link</h2><span>Auto-Sync</span></div>
+                <div class="section-head"><span class="step">03</span><h2>Copywriting &amp; AI Assistant</h2><span>Auto-Sync</span></div>
+                <div class="ai-bar">
+                  <input type="text" id="feed_ai_topic" placeholder="Topik AI Copy (mis. Pentingnya website untuk biro arsitek)...">
+                  <button type="button" class="btn-ai" id="feed_ai_btn" onclick="generateAiCopy('feed')">✦ Generate Copy (AI)</button>
+                </div>
+
                 <div class="fields">
                   <div class="field full">
-                    <label>Headline / Judul Cover Sorotan</label>
-                    <textarea id="headline" name="headline" rows="2" oninput="markDirty()" onchange="autoRenderIfEnabled()">{{ form.headline }}</textarea>
-                    <div id="highlightQuickPicks" class="quick-pills" style="display:{{ 'flex' if form.template_id == 'highlight_cover' else 'none' }}">
-                      <button type="button" class="q-pill {{ 'active' if form.headline.strip().upper() == 'PORTOFOLIO' else '' }}" onclick="setHighlightTitle('PORTOFOLIO')">PORTOFOLIO</button>
-                      <button type="button" class="q-pill {{ 'active' if form.headline.strip().upper() == 'PRICE LIST' else '' }}" onclick="setHighlightTitle('PRICE LIST')">PRICE LIST</button>
-                      <button type="button" class="q-pill {{ 'active' if form.headline.strip().upper() == 'CARA ORDER' else '' }}" onclick="setHighlightTitle('CARA ORDER')">CARA ORDER</button>
-                      <button type="button" class="q-pill {{ 'active' if form.headline.strip().upper() == 'KENAPA WEB?' else '' }}" onclick="setHighlightTitle('KENAPA WEB?')">KENAPA WEB?</button>
-                      <button type="button" class="q-pill {{ 'active' if form.headline.strip().upper() == 'FAQ' else '' }}" onclick="setHighlightTitle('FAQ')">FAQ</button>
+                    <label>Headline Utama / Kutipan / Judul Cover</label>
+                    <textarea id="feed_headline" name="feed_headline" rows="2" onchange="autoRender('feed')">{{ feed.headline }}</textarea>
+                    <div id="feedHighlightPicks" class="quick-pills" style="display:{{ 'flex' if feed.template_id == 'highlight_cover' else 'none' }}">
+                      <button type="button" class="q-pill" onclick="setFeedHighlight('PORTOFOLIO')">PORTOFOLIO</button>
+                      <button type="button" class="q-pill" onclick="setFeedHighlight('PRICE LIST')">PRICE LIST</button>
+                      <button type="button" class="q-pill" onclick="setFeedHighlight('CARA ORDER')">CARA ORDER</button>
+                      <button type="button" class="q-pill" onclick="setFeedHighlight('KENAPA WEB?')">KENAPA WEB?</button>
+                      <button type="button" class="q-pill" onclick="setFeedHighlight('FAQ')">FAQ</button>
                     </div>
                   </div>
-                  <div class="field full"><label>Subheadline / Nama Klien (untuk Testimoni)</label><input type="text" id="subheadline" name="subheadline" value="{{ form.subheadline }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                  <div class="field full"><label>Poin Carousel / Fitur Price List / FAQ (Pisahkan dengan Enter; untuk FAQ gunakan format Tanya? | Jawab)</label><textarea id="extra_items" name="extra_items" rows="3" oninput="markDirty()" onchange="autoRenderIfEnabled()">{{ form.extra_items }}</textarea></div>
-                  <div class="field"><label>Brand Name</label><input type="text" id="brand_name" name="brand_name" value="{{ form.brand_name }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                  <div class="field"><label>Link Website di Poster</label><input type="text" id="domain_label" name="domain_label" value="{{ form.domain_label }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                  <div class="field"><label>Tombol CTA</label><input type="text" id="cta_text" name="cta_text" value="{{ form.cta_text }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                  <div class="field"><label>Label Slide Carousel</label><input type="text" id="slide_badge" name="slide_badge" value="{{ form.slide_badge }}" placeholder="SLIDE 01" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
+                  <div class="field full"><label>Subheadline / Penjelasan Pendukung</label><input type="text" id="feed_subheadline" name="feed_subheadline" value="{{ feed.subheadline }}" onchange="autoRender('feed')"></div>
+                  <div class="field full"><label>Poin Isi / Daftar Isi Cover / Tantangan &amp; Solusi Case Study (Pisahkan dengan Enter)</label><textarea id="feed_extra_items" name="feed_extra_items" rows="3" onchange="autoRender('feed')">{{ feed.extra_items }}</textarea></div>
+                  <div class="field"><label>Angka Sorotan (Stat Card / Badge Kanan)</label><input type="text" id="feed_stat_val" name="feed_stat_val" value="{{ feed.stat_val }}" placeholder="3 Detik / 05 SLIDES" onchange="autoRender('feed')"></div>
+                  <div class="field"><label>Label Edisi / Slide</label><input type="text" id="feed_slide_badge" name="feed_slide_badge" value="{{ feed.slide_badge }}" onchange="autoRender('feed')"></div>
+                  <div class="field"><label>Tombol / Indikator CTA</label><input type="text" id="feed_cta_text" name="feed_cta_text" value="{{ feed.cta_text }}" onchange="autoRender('feed')"></div>
+                  <div class="field"><label>Link Domain</label><input type="text" id="feed_domain_label" name="feed_domain_label" value="{{ feed.domain_label }}" onchange="autoRender('feed')"></div>
+                  <input type="hidden" name="feed_brand_name" value="{{ feed.brand_name }}">
                 </div>
               </section>
 
               <section class="section">
-                <div class="section-head"><span class="step">05</span><h2>Pengaturan Harga</h2><span>Otomatis Sesuai Niche</span></div>
-                <div id="tier-box" style="display:{{ 'none' if form.pricing_mode == 'single_promo' else 'block' }}">
-                  <div class="fields three">
-                    <div class="field price-field"><label>Paket 01</label><input type="text" id="p1_label" name="p1_label" value="{{ form.p1_label }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"><input type="text" id="p1_price" name="p1_price" value="{{ form.p1_price }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                    <div class="field price-field"><label>Paket 02</label><input type="text" id="p2_label" name="p2_label" value="{{ form.p2_label }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"><input type="text" id="p2_price" name="p2_price" value="{{ form.p2_price }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                    <div class="field price-field"><label>Paket 03</label><input type="text" id="p3_label" name="p3_label" value="{{ form.p3_label }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"><input type="text" id="p3_price" name="p3_price" value="{{ form.p3_price }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                  </div>
-                </div>
-                <div id="promo-box" style="display:{{ 'block' if form.pricing_mode == 'single_promo' else 'none' }}">
-                  <div class="fields">
-                    <div class="field"><label>Label Penawaran</label><input type="text" id="promo_desc" name="promo_desc" value="{{ form.promo_desc }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                    <div class="field"><label>Harga Terima Beres</label><input type="text" id="promo_price" name="promo_price" value="{{ form.promo_price }}" oninput="markDirty()" onchange="autoRenderIfEnabled()"></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="section">
-                <div class="section-head"><span class="step">06</span><h2>Aset Screenshot Website</h2><span>Tersimpan Antar Preset</span></div>
+                <div class="section-head"><span class="step">04</span><h2>Aset Visual (Untuk Case Study / Testimoni)</h2><span>Opsional</span></div>
                 <div class="upload-grid">
                   <div class="upload">
-                    <label><span>Screenshot Desktop</span>{% if has_desktop %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
-                    <input type="file" name="desktop_shot" accept="image/*" onchange="autoRenderIfEnabled()">
+                    <label><span>Screenshot Website</span>{% if has_desktop %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
+                    <input type="file" name="feed_desktop_shot" accept="image/*" onchange="autoRender('feed')">
                   </div>
                   <div class="upload">
-                    <label><span>Screenshot Mobile</span>{% if has_mobile %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
-                    <input type="file" name="mobile_shot" accept="image/*" onchange="autoRenderIfEnabled()">
-                  </div>
-                  <div class="upload" style="grid-column:1/-1">
-                    <label><span>Background Custom (Opsional)</span>{% if has_bg %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
-                    <input type="file" name="bg_image" accept="image/*" onchange="autoRenderIfEnabled()">
+                    <label><span>Background Custom</span>{% if has_feed_bg %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
+                    <input type="file" name="feed_bg_image" accept="image/*" onchange="autoRender('feed')">
                   </div>
                 </div>
               </section>
 
               <label class="toggle-row">
-                <span>Auto-render langsung saat klik preset, ganti layout, atau ubah teks</span>
-                <input type="checkbox" id="autoRenderToggle" checked>
+                <span>Auto-render langsung saat mengganti preset atau template Feed</span>
+                <input type="checkbox" id="feedAutoRender" checked>
               </label>
 
-              <input type="hidden" name="grain" value="0">
-              <button type="submit" class="primary">Render Postingan / Iklan (PNG HD) <span>↗</span></button>
+              <button type="submit" class="primary">Render Feed PNG HD <span>↗</span></button>
             </form>
           </div>
         </section>
 
-        <aside class="panel preview-panel" id="previewSection">
+        <aside class="panel preview-panel" id="feedPreviewSection">
           <div class="panel-head">
-            <span class="panel-title">Live Canvas Preview</span>
-            <span class="preview-head-right"><span class="dot"></span> {{ form.template_id|upper }}</span>
+            <span class="panel-title">Feed Live Preview</span>
+            <span class="preview-head-right"><span class="dot"></span> {{ feed.template_id|upper }}</span>
           </div>
           <div class="preview-stage">
-            {% if preview_b64 %}
-              <div class="artboard"><img src="data:image/png;base64,{{ preview_b64 }}" alt="ZIGFT Studio Preview"></div>
-            {% endif %}
+            <div class="artboard"><img src="data:image/png;base64,{{ feed_b64 }}" alt="Feed Preview"></div>
           </div>
           <div class="preview-actions">
-            {% if preview_b64 %}
-              <a class="download" href="data:image/png;base64,{{ preview_b64 }}" download="zigft-{{ form.template_id }}-{{ download_slug }}.png">Download PNG HD <span>↓</span></a>
-              <div class="meta"><span>{{ form.niche_id|upper }} / {{ form.creative_type|upper }}</span><span>RASIO {{ form.aspect_ratio }}</span></div>
-            {% endif %}
+            <a class="download" href="data:image/png;base64,{{ feed_b64 }}" download="zigft-feed-{{ feed.template_id }}-{{ feed_slug }}.png">Download Feed PNG HD <span>↓</span></a>
+            <button type="button" class="btn-copy" id="feed_upload_btn" onclick="uploadToExternalStorage('feed')">Simpan ke Cloud Storage (Settings)</button>
+            <div class="meta"><span>FEED STUDIO</span><span>RASIO {{ feed.aspect_ratio }}</span></div>
           </div>
         </aside>
       </div>
     </div>
 
-    <div id="view-catalog" class="view-section">
+    <!-- 03. ADS STUDIO -->
+    <div id="view-ads" class="view-section {{ 'active' if active_view == 'ads' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Template Directory</div>
-          <h1>Katalog 14 Layout ZIGFT Studio</h1>
-          <p>Pilih template mana saja di bawah ini untuk langsung memuatnya ke dalam Studio Composer.</p>
+          <div class="eyebrow">Paid Acquisition Engine</div>
+          <h1>Ads Studio (Meta Ads B2B)</h1>
+          <p>Khusus materi iklan konversi dengan mockup Studio Display, Laptop 3D, iPhone, dan penawaran harga.</p>
         </div>
+        <div class="spec-pill">6 ADS TEMPLATES · 4 B2B NICHES</div>
       </div>
 
-      <div class="catalog-grid">
-        <div class="cat-card"><div><span class="cat-tag">Organik · Pricing</span><h3>Price List Board</h3><p>Menampilkan 3 paket tier (Rp2,5jt–Rp9,5jt) atau kartu harga terima beres Rp350rb.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('pricelist','pricelist_board')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Organik · Edukasi</span><h3>Workflow Steps (4 Langkah)</h3><p>Menjelaskan alur kerja dari konsultasi brief hingga website live siap terima klien.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('process','workflow_steps')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Organik · Carousel</span><h3>Carousel Edukasi</h3><p>Slide edukasi dengan nomor slide (SLIDE 01, 02, dst.) dan 3 kartu poin insight.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('edu','carousel_edu')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Organik · Value</span><h3>Feature Checklist</h3><p>3 kartu metrik utama (&lt;0.8s Load, 100% Mobile, Direct WA) + 4 poin keunggulan.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('features','feature_checklist')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Organik · Info</span><h3>FAQ / Tanya Jawab</h3><p>Menjawab pertanyaan umum calon klien seputar durasi pengerjaan, domain, dan revisi.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('faq','faq_board')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Organik · Promo</span><h3>Open Slot / Announcement</h3><p>Kartu pengumuman slot proyek bulanan atau penawaran khusus bergaya editorial.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('promo_slot','announcement_promo')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Organik · Trust</span><h3>Client Showcase &amp; Testimoni</h3><p>Kutipan ulasan klien di bagian atas dipadukan dengan preview website full-width di bawah.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('testimoni','client_proof')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Profil · Sorotan</span><h3>Cover Sorotan IG (1:1)</h3><p>Medali editorial Warm Sand &amp; Serif untuk 5 Sorotan utama: Portofolio, Price List, Cara Order, FAQ.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('highlight','highlight_cover')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Meta Ads · Flagship</span><h3>Editorial Architectural</h3><p>Latar warm stone + monitor Studio Display + iPhone + daftar harga di bagian bawah.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('portfolio','editorial_arch')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Meta Ads · Laptop 3D</span><h3>Editorial Studio Showcase</h3><p>Tampilan Warm Sand arsitektural dengan mockup laptop 3D bersudut.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('portfolio','obsidian_studio')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Meta Ads · Spec</span><h3>Blueprint Spec Sheet</h3><p>Grid arsitektural Warm Sand dengan jendela browser full-width dan 3 kartu spesifikasi teknis.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('portfolio','blueprint_grid')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Meta Ads · Mobile</span><h3>Split Phone Showcase</h3><p>Kolom kiri berisi headline + checklist manfaat, kolom kanan fokus pada layar iPhone.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('cta','split_showcase')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Meta Ads · Hook</span><h3>Masalah vs Solusi</h3><p>Kartu perbandingan kontras antara bisnis tanpa website vs menggunakan website ZIGFT.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('problem','before_after')">Pakai Template Ini →</button></div>
-        <div class="cat-card"><div><span class="cat-tag">Meta Ads · Luxury</span><h3>Architectural Gallery Frame</h3><p>Bingkai ganda Warm Sand &amp; Alabaster untuk studio arsitektur dan desain interior.</p></div><button type="button" class="btn-use" onclick="selectFromCatalog('portfolio','gallery_frame')">Pakai Template Ini →</button></div>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Editor Materi Iklan B2B</span>
+            <span class="panel-note" id="adsStatus">READY</span>
+          </div>
+          <div class="panel-body">
+            <form id="adsForm" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="session_id" value="{{ session_id }}">
+              <input type="hidden" name="studio_mode" value="ads">
+              <input type="hidden" name="active_view" value="ads">
+              <input type="hidden" id="ads_niche_id" name="ads_niche_id" value="{{ ads.niche_id }}">
+              <input type="hidden" id="ads_pricing_mode" name="ads_pricing_mode" value="{{ ads.pricing_mode }}">
+
+              <section class="section">
+                <div class="section-head"><span class="step">01</span><h2>Target Niche Iklan</h2><span>4 Lini Bisnis</span></div>
+                <div class="niche-grid">
+                  <button type="button" id="ads-niche-arsitek" class="niche-card {{ 'active' if ads.niche_id == 'arsitek' else '' }}" onclick="applyAdsPreset('arsitek')">
+                    <div class="niche-top"><span class="niche-title">01. Biro Arsitek</span><span class="niche-price">Rp2,5–9,5 jt</span></div>
+                    <div class="niche-desc">Paket 1, 5, hingga 8 halaman</div>
+                  </button>
+                  <button type="button" id="ads-niche-interior" class="niche-card {{ 'active' if ads.niche_id == 'interior' else '' }}" onclick="applyAdsPreset('interior')">
+                    <div class="niche-top"><span class="niche-title">02. Desain Interior</span><span class="niche-price">Rp2,5–9,5 jt</span></div>
+                    <div class="niche-desc">Portfolio studio &amp; kontraktor</div>
+                  </button>
+                  <button type="button" id="ads-niche-wo" class="niche-card {{ 'active' if ads.niche_id == 'wo' else '' }}" onclick="applyAdsPreset('wo')">
+                    <div class="niche-top"><span class="niche-title">03. Wedding Organizer</span><span class="niche-price">Rp350.000</span></div>
+                    <div class="niche-desc">Bespoke landing page kilat</div>
+                  </button>
+                  <button type="button" id="ads-niche-furnitur" class="niche-card {{ 'active' if ads.niche_id == 'furnitur' else '' }}" onclick="applyAdsPreset('furnitur')">
+                    <div class="niche-top"><span class="niche-title">04. Vendor Furnitur</span><span class="niche-price">Rp350.000</span></div>
+                    <div class="niche-desc">Katalog &amp; showcase produk</div>
+                  </button>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head"><span class="step">02</span><h2>Layout Mockup Iklan &amp; Rasio</h2><span>6 Layout Ads</span></div>
+                <div class="fields">
+                  <div class="field">
+                    <label>Pilih Template Ads</label>
+                    <select id="ads_template_id" name="ads_template_id" onchange="autoRender('ads')">
+                      <option value="editorial_arch" {{ 'selected' if ads.template_id == 'editorial_arch' else '' }}>Editorial Architectural (Monitor + iPhone + Harga)</option>
+                      <option value="obsidian_studio" {{ 'selected' if ads.template_id == 'obsidian_studio' else '' }}>Editorial Studio Showcase (Laptop 3D)</option>
+                      <option value="blueprint_grid" {{ 'selected' if ads.template_id == 'blueprint_grid' else '' }}>Blueprint Spec Sheet (Browser Full-Width)</option>
+                      <option value="split_showcase" {{ 'selected' if ads.template_id == 'split_showcase' else '' }}>Split Showcase (Checklist + iPhone)</option>
+                      <option value="before_after" {{ 'selected' if ads.template_id == 'before_after' else '' }}>Masalah vs Solusi (Comparison Card)</option>
+                      <option value="gallery_frame" {{ 'selected' if ads.template_id == 'gallery_frame' else '' }}>Architectural Gallery Frame</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Rasio Kanvas Iklan</label>
+                    <select id="ads_aspect_ratio" name="ads_aspect_ratio" onchange="autoRender('ads')">
+                      <option value="4:5" {{ 'selected' if ads.aspect_ratio == '4:5' else '' }}>4:5 · Feed &amp; IG Ads (1080×1350)</option>
+                      <option value="1:1" {{ 'selected' if ads.aspect_ratio == '1:1' else '' }}>1:1 · Square Ads (1080×1080)</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head"><span class="step">03</span><h2>Headline Penawaran &amp; AI Copy</h2><span>Auto-Sync</span></div>
+                <div class="ai-bar">
+                  <input type="text" id="ads_ai_topic" placeholder="Target iklan (mis. Iklan website untuk vendor furnitur jepara)...">
+                  <button type="button" class="btn-ai" id="ads_ai_btn" onclick="generateAiCopy('ads')">✦ Generate Copy (AI)</button>
+                </div>
+
+                <div class="fields">
+                  <div class="field full"><label>Headline Iklan</label><textarea id="ads_headline" name="ads_headline" rows="2" onchange="autoRender('ads')">{{ ads.headline }}</textarea></div>
+                  <div class="field full"><label>Subheadline Penawaran</label><input type="text" id="ads_subheadline" name="ads_subheadline" value="{{ ads.subheadline }}" onchange="autoRender('ads')"></div>
+                  <div class="field"><label>Tombol CTA</label><input type="text" id="ads_cta_text" name="ads_cta_text" value="{{ ads.cta_text }}" onchange="autoRender('ads')"></div>
+                  <div class="field"><label>Link Domain</label><input type="text" id="ads_domain_label" name="ads_domain_label" value="{{ ads.domain_label }}" onchange="autoRender('ads')"></div>
+                  <input type="hidden" name="ads_brand_name" value="{{ ads.brand_name }}">
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head"><span class="step">04</span><h2>Struktur Harga di Poster Iklan</h2><span>Otomatis Sesuai Niche</span></div>
+                <div id="ads-tier-box" style="display:{{ 'none' if ads.pricing_mode == 'single_promo' else 'block' }}">
+                  <div class="fields three">
+                    <div class="field price-field"><label>Paket 01</label><input type="text" id="ads_p1_label" name="ads_p1_label" value="{{ ads.p1_label }}" onchange="autoRender('ads')"><input type="text" id="ads_p1_price" name="ads_p1_price" value="{{ ads.p1_price }}" onchange="autoRender('ads')"></div>
+                    <div class="field price-field"><label>Paket 02</label><input type="text" id="ads_p2_label" name="ads_p2_label" value="{{ ads.p2_label }}" onchange="autoRender('ads')"><input type="text" id="ads_p2_price" name="ads_p2_price" value="{{ ads.p2_price }}" onchange="autoRender('ads')"></div>
+                    <div class="field price-field"><label>Paket 03</label><input type="text" id="ads_p3_label" name="ads_p3_label" value="{{ ads.p3_label }}" onchange="autoRender('ads')"><input type="text" id="ads_p3_price" name="ads_p3_price" value="{{ ads.p3_price }}" onchange="autoRender('ads')"></div>
+                  </div>
+                </div>
+                <div id="ads-promo-box" style="display:{{ 'block' if ads.pricing_mode == 'single_promo' else 'none' }}">
+                  <div class="fields">
+                    <div class="field"><label>Label Penawaran</label><input type="text" id="ads_promo_desc" name="ads_promo_desc" value="{{ ads.promo_desc }}" onchange="autoRender('ads')"></div>
+                    <div class="field"><label>Harga Terima Beres</label><input type="text" id="ads_promo_price" name="ads_promo_price" value="{{ ads.promo_price }}" onchange="autoRender('ads')"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section">
+                <div class="section-head"><span class="step">05</span><h2>Screenshot Website Klien / Demo</h2><span>Tersimpan</span></div>
+                <div class="upload-grid">
+                  <div class="upload">
+                    <label><span>Screenshot Desktop</span>{% if has_desktop %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
+                    <input type="file" name="ads_desktop_shot" accept="image/*" onchange="autoRender('ads')">
+                  </div>
+                  <div class="upload">
+                    <label><span>Screenshot Mobile</span>{% if has_mobile %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
+                    <input type="file" name="ads_mobile_shot" accept="image/*" onchange="autoRender('ads')">
+                  </div>
+                  <div class="upload" style="grid-column:1/-1">
+                    <label><span>Background Custom (Opsional)</span>{% if has_ads_bg %}<span class="saved-badge">✓ Aktif</span>{% endif %}</label>
+                    <input type="file" name="ads_bg_image" accept="image/*" onchange="autoRender('ads')">
+                  </div>
+                </div>
+              </section>
+
+              <label class="toggle-row">
+                <span>Auto-render langsung saat klik niche atau ganti template Ads</span>
+                <input type="checkbox" id="adsAutoRender" checked>
+              </label>
+
+              <button type="submit" class="primary">Render Materi Ads PNG HD <span>↗</span></button>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel preview-panel" id="adsPreviewSection">
+          <div class="panel-head">
+            <span class="panel-title">Ads Live Preview</span>
+            <span class="preview-head-right"><span class="dot"></span> {{ ads.template_id|upper }}</span>
+          </div>
+          <div class="preview-stage">
+            <div class="artboard"><img src="data:image/png;base64,{{ ads_b64 }}" alt="Ads Preview"></div>
+          </div>
+          <div class="preview-actions">
+            <a class="download" href="data:image/png;base64,{{ ads_b64 }}" download="zigft-ads-{{ ads.template_id }}-{{ ads_slug }}.png">Download Ads PNG HD <span>↓</span></a>
+            <button type="button" class="btn-copy" id="ads_upload_btn" onclick="uploadToExternalStorage('ads')">Simpan ke Cloud Storage (Settings)</button>
+            <div class="meta"><span>{{ ads.niche_id|upper }} ADS</span><span>RASIO {{ ads.aspect_ratio }}</span></div>
+          </div>
+        </aside>
       </div>
     </div>
 
-    <div id="view-biokit" class="view-section">
+    <!-- 04. KATALOG 18 TEMPLATE -->
+    <div id="view-catalog" class="view-section {{ 'active' if active_view == 'catalog' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Instagram Optimization Kit</div>
-          <h1>Bio Profil Premium &amp; Caption Siap Pakai</h1>
-          <p>Salin langsung teks bio agensi dan caption di bawah ini untuk melengkapi profil @zigftstudio.</p>
+          <div class="eyebrow">Template Directory</div>
+          <h1>Katalog 18 Layout ZIGFT Studio</h1>
+          <p>Pilih template di bawah ini untuk langsung membukanya di Feed Studio atau Ads Studio.</p>
         </div>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="q-pill active" onclick="filterCatalog('all', this)">Semua (18)</button>
+        <button type="button" class="q-pill" onclick="filterCatalog('feed', this)">Feed Organik &amp; Baru (12)</button>
+        <button type="button" class="q-pill" onclick="filterCatalog('ads', this)">Paid Meta Ads (6)</button>
+      </div>
+
+      <div class="catalog-grid">
+        {% for item in catalog %}
+        <div class="cat-card" data-category="{{ item.category }}">
+          <div>
+            <span class="cat-tag">{{ item.tag }}</span>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.desc }}</p>
+          </div>
+          <button type="button" class="btn-use" onclick="openFromCatalog('{{ item.category }}','{{ item.preset }}','{{ item.id }}')">
+            Buka di {{ 'Feed Studio' if item.category == 'feed' else 'Ads Studio' }} →
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 05. IG AGENCY KIT -->
+    <div id="view-biokit" class="view-section {{ 'active' if active_view == 'biokit' else '' }}">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Instagram Agency Architecture</div>
+          <h1>IG Agency Kit (@zigftstudio)</h1>
+          <p>Identitas Website Developer Agency, urutan pembuatan 5 Sorotan, dan Bank Caption B2B siap tempel.</p>
+        </div>
+        <div class="spec-pill">CATEGORY: {{ agency_kit.category|upper }}</div>
+      </div>
+
+      <div class="kit-stack">
+        <div class="kit-grid">
+          <div class="panel">
+            <div class="panel-head"><span class="panel-title">01. Nama Profil &amp; Bio Agency</span><span class="panel-note">BRAND-LED NAMING</span></div>
+            <div class="panel-body">
+              <label>Pilih Format Nama Profil IG (Tanpa Kata "Jasa")</label>
+              {% for opt in agency_kit.names %}
+              <div class="name-option">
+                <div class="name-meta">
+                  <small>{{ opt.label }}</small>
+                  <strong id="{{ opt.id }}">{{ opt.value }}</strong>
+                </div>
+                <button type="button" class="btn-copy" onclick="copyText('{{ opt.id }}', this)">Salin</button>
+              </div>
+              {% endfor %}
+
+              <label style="margin-top:14px">Bio Profil IG Premium (132 Karakter · Aman ≤ 150)</label>
+              <div class="copy-box" id="bioMain">{{ agency_kit.bio }}</div>
+              <button type="button" class="btn-copy" onclick="copyText('bioMain', this)">Salin Bio Profil</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="panel-title">02. Blueprint 5 Sorotan &amp; 3-Pin Grid</span><span class="panel-note">URUTAN KIRI → KANAN</span></div>
+            <div class="panel-body">
+              <label>Trik Pembuatan 5 Sorotan (Buat Terbalik dari No. 1 ke No. 5)</label>
+              <div class="blueprint-list">
+                {% for hl in agency_kit.highlights_order %}
+                <div class="bp-row">
+                  <div>
+                    <div class="bp-title">{{ hl.title }}</div>
+                    <div class="bp-desc">{{ hl.desc }}</div>
+                  </div>
+                  <span class="bp-step">{{ hl.step }}</span>
+                </div>
+                {% endfor %}
+              </div>
+
+              <label style="margin-top:14px">Susunan Baris Atas (3 Pinned Posts di Profil)</label>
+              <div class="copy-box" style="margin-bottom:0">• Kolom Kiri: Split Showcase (Mockup Mobile + Link Bio)
+• Kolom Tengah: Client Showcase (Testimoni + Desktop Preview)
+• Kolom Kanan: Feature Checklist (&lt;0.8s Load, 100% Mobile, Direct WA)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          {% for cap in agency_captions %}
+          <div class="panel">
+            <div class="panel-head">
+              <span class="cap-tag">{{ cap.tag }}</span>
+              <button type="button" class="btn-copy" onclick="copyText('{{ cap.id }}', this)">Salin Caption</button>
+            </div>
+            <div class="panel-body">
+              <strong style="display:block;font-size:13px;margin-bottom:6px">{{ cap.title }}</strong>
+              <div class="copy-box" id="{{ cap.id }}" style="margin:0">{{ cap.text }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- 06. SETTINGS (NO HARDCODE) -->
+    <div id="view-settings" class="view-section {{ 'active' if active_view == 'settings' else '' }}">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Dynamic Integrations · Zero Hardcode</div>
+          <h1>Settings &amp; Integrasi Sistem</h1>
+          <p>Hubungkan AI Agent dan Cloud Storage secara dinamis tanpa menyimpan API key di dalam kode GitHub.</p>
+        </div>
+        <div class="spec-pill" id="settingsStatus">BROWSER LOCAL STORAGE</div>
       </div>
 
       <div class="kit-grid">
         <div class="panel">
-          <div class="panel-head"><span class="panel-title">Nama Profil &amp; Bio IG Agency</span><span class="panel-note">SAFE ≤ 150</span></div>
+          <div class="panel-head"><span class="panel-title">01. Integrasi AI Agent (Copywriting Generator)</span><span class="panel-note">OPENAI COMPATIBLE</span></div>
           <div class="panel-body">
-            <label>Kolom Nama Profil IG</label>
-            <div class="copy-box" id="bioName">ZIGFT Studio | Website Developer Agency</div>
-            <button type="button" class="btn-copy" onclick="copyText('bioName', this)">Salin Nama Profil</button>
-
-            <label style="margin-top:14px">Kolom Bio IG (132 Karakter)</label>
-            <div class="copy-box" id="bioMain">Web Design Agency for:
-• Architecture &amp; Interior
-• Wedding &amp; Furniture Brands
-Bespoke UI/UX • Ready to Launch
-👇 Portfolio &amp; Inquiry</div>
-            <button type="button" class="btn-copy" onclick="copyText('bioMain', this)">Salin Bio IG</button>
+            <div class="fields">
+              <div class="field full">
+                <label>API Endpoint URL (OpenAI / Groq / OpenRouter / Gemini Compat)</label>
+                <input type="url" id="cfg_ai_url" placeholder="[https://api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)">
+              </div>
+              <div class="field">
+                <label>API Key (Tersimpan Lokal di Browser Anda)</label>
+                <input type="password" id="cfg_ai_key" placeholder="sk-...">
+              </div>
+              <div class="field">
+                <label>Model ID</label>
+                <input type="text" id="cfg_ai_model" placeholder="gpt-4o-mini / llama-3.3-70b-versatile">
+              </div>
+              <div class="field full">
+                <label>System Prompt / Persona Agensi</label>
+                <textarea id="cfg_ai_prompt" rows="3" placeholder="Kamu adalah Creative Director ZIGFT Studio (Website Developer Agency) yang menulis copy B2B elegan untuk arsitek, interior, WO, dan furnitur."></textarea>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-head"><span class="panel-title">Caption B2B Agency Ready-to-Post</span><span class="panel-note">NO TYPO</span></div>
+          <div class="panel-head"><span class="panel-title">02. Integrasi Cloud Storage (Supabase Storage)</span><span class="panel-note">AUTO ARCHIVE PNG</span></div>
           <div class="panel-body">
-            <div class="copy-box" id="capPricelist">Kualitas desain arsitektur dan interior studio Bapak/Ibu layak ditampilkan melalui website portofolio yang tertata rapi, cepat diakses dari ponsel, dan memudahkan calon klien melihat detail proyek sebelum berkonsultasi.
+            <div class="fields">
+              <div class="field full">
+                <label>Supabase Project URL</label>
+                <input type="url" id="cfg_sb_url" placeholder="[https://project-ref.supabase.co](https://project-ref.supabase.co)">
+              </div>
+              <div class="field">
+                <label>Bucket Name (Public Bucket)</label>
+                <input type="text" id="cfg_sb_bucket" placeholder="zigft-renders">
+              </div>
+              <div class="field">
+                <label>Supabase Anon / Service Key</label>
+                <input type="password" id="cfg_sb_key" placeholder="eyJhbGci...">
+              </div>
+              <div class="field">
+                <label>Default Brand Name</label>
+                <input type="text" id="cfg_brand" placeholder="ZIGFT STUDIO">
+              </div>
+              <div class="field">
+                <label>Default Domain Link</label>
+                <input type="text" id="cfg_domain" placeholder="v0-zigft.vercel.app">
+              </div>
+            </div>
 
-ZIGFT Studio merancang website khusus untuk biro arsitek, studio interior, wedding organizer, dan vendor furnitur dengan struktur halaman yang fokus pada kredibilitas karya serta integrasi langsung ke WhatsApp.
+            <label class="toggle-row">
+              <span>Otomatis upload setiap hasil render PNG ke Supabase Storage</span>
+              <input type="checkbox" id="cfg_sb_auto">
+            </label>
 
-Silakan tinjau contoh tampilan demo melalui tautan di profil @zigftstudio (v0-zigft.vercel.app), atau kirim pesan langsung untuk berdiskusi mengenai kebutuhan website bisnis Bapak/Ibu.
-
-#webdesignagency #websitedeveloper #studioarsitek #desaininterior #weddingorganizerindonesia #vendorfurnitur #zigftstudio</div>
-            <button type="button" class="btn-copy" onclick="copyText('capPricelist', this)">Salin Caption</button>
+            <button type="button" class="primary" onclick="saveSettings()">Simpan Semua Konfigurasi Integrasi <span>✓</span></button>
           </div>
         </div>
       </div>
@@ -313,12 +616,19 @@ Silakan tinjau contoh tampilan demo melalui tautan di profil @zigftstudio (v0-zi
 
   </main>
 
-  <button type="button" class="mobile-float" id="mobileFloatBtn" onclick="scrollToPreview()">Lihat Preview ↓</button>
+  <button type="button" class="mobile-float" id="mobileFloatBtn" style="display:{{ 'inline-flex' if active_view in ('feed', 'ads') else 'none' }}" onclick="scrollToActivePreview()">Lihat Preview ↓</button>
 
   <script>
-    window.BUSINESS_PRESETS = {{ presets_json | safe }};
-    window.CREATIVE = {{ creative_json | safe }};
-    window.ACTIVE_CREATIVE = "{{ form.creative_type }}";
+    window.FEED_PRESETS = {{ feed_presets_json | safe }};
+    window.ADS_PRESETS = {{ ads_presets_json | safe }};
+    window.JUST_RENDERED = "{{ studio_mode }}";
+    window.FEED_ACTIVE_PRESET = "{{ feed.preset_key }}";
+    window.FEED_ACTIVE_TPL = "{{ feed.template_id }}";
+    window.FEED_ACTIVE_HEAD = {{ feed.headline | tojson }};
+    window.ADS_ACTIVE_TPL = "{{ ads.template_id }}";
+    window.ADS_ACTIVE_HEAD = {{ ads.headline | tojson }};
+    window.FEED_B64 = "{{ feed_b64 }}";
+    window.ADS_B64 = "{{ ads_b64 }}";
   </script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
