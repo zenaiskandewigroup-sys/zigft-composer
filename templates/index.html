@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZIGFT Studio — Multi-Studio &amp; Agency Creative OS</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap](https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap)" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=8.2">
+  <style>
+    img{max-width:100%;height:auto;display:block}
+  </style>
 </head>
 <body>
 
@@ -16,7 +19,7 @@
       <div class="logo-mark">Z</div>
       <div class="brand-wrap">
         <span class="brand-name">ZIGFT Studio</span>
-        <span class="badge-ver">OS v8.0</span>
+        <span class="badge-ver">OS v8.2</span>
       </div>
     </div>
 
@@ -52,11 +55,11 @@
     <div id="view-dashboard" class="view-section {{ 'active' if active_view == 'dashboard' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Agency Command Center</div>
-          <h1>Dashboard Produksi Konten</h1>
+          <div class="eyebrow">✦ Agency Command Center</div>
+          <h1>Dashboard <span>Produksi Konten</span></h1>
           <p>Pantau jumlah render, akses hasil render terakhir Feed &amp; Ads, serta status integrasi AI &amp; Storage.</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
           <button type="button" class="btn-ai" onclick="switchView('feed')">+ Buat Konten Feed</button>
           <button type="button" class="btn-copy" onclick="switchView('ads')">+ Buat Materi Ads</button>
         </div>
@@ -80,7 +83,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Integrasi Sistem</div>
-          <div class="stat-value" style="font-size:15px;margin:10px 0 6px" id="dashAiStatus">BELUM DIKONFIGURASI</div>
+          <div class="stat-value" style="font-size:16px;margin:10px 0 6px" id="dashAiStatus">BELUM DIKONFIGURASI</div>
           <div class="stat-sub" id="dashStorageStatus">LOCAL /TMP CACHE</div>
         </div>
       </div>
@@ -95,7 +98,7 @@
                   <span class="cat-tag">FEED STUDIO</span>
                   <span class="panel-note">{{ feed.template_id|upper }}</span>
                 </div>
-                <div class="recent-thumb"><img src="data:image/png;base64,{{ feed_b64 }}" alt="Last Feed Render"></div>
+                <div class="recent-thumb"><img style="width:100%;height:auto;display:block" src="data:image/png;base64,{{ feed_b64 }}" alt="Last Feed Render"></div>
                 <div style="display:flex;gap:8px">
                   <a class="btn-use" style="text-align:center;text-decoration:none" href="data:image/png;base64,{{ feed_b64 }}" download="zigft-feed-{{ feed_slug }}.png">Unduh PNG</a>
                   <button type="button" class="btn-copy" onclick="switchView('feed')">Edit</button>
@@ -107,7 +110,7 @@
                   <span class="cat-tag">ADS STUDIO</span>
                   <span class="panel-note">{{ ads.template_id|upper }}</span>
                 </div>
-                <div class="recent-thumb"><img src="data:image/png;base64,{{ ads_b64 }}" alt="Last Ads Render"></div>
+                <div class="recent-thumb"><img style="width:100%;height:auto;display:block" src="data:image/png;base64,{{ ads_b64 }}" alt="Last Ads Render"></div>
                 <div style="display:flex;gap:8px">
                   <a class="btn-use" style="text-align:center;text-decoration:none" href="data:image/png;base64,{{ ads_b64 }}" download="zigft-ads-{{ ads_slug }}.png">Unduh PNG</a>
                   <button type="button" class="btn-copy" onclick="switchView('ads')">Edit</button>
@@ -125,8 +128,8 @@
                 {% for item in stats.history %}
                 <div class="hist-row">
                   <div>
-                    <div style="font-size:12px;font-weight:650">{{ item.headline }}</div>
-                    <div style="font:10px Geist Mono,monospace;color:var(--muted)">{{ item.template_id|upper }} · {{ item.time }}</div>
+                    <div style="font-size:12px;font-weight:700">{{ item.headline }}</div>
+                    <div style="font:10px 'JetBrains Mono',monospace;color:var(--muted)">{{ item.template_id|upper }} · {{ item.time }}</div>
                   </div>
                   <span class="hist-badge">{{ item.studio }}</span>
                 </div>
@@ -144,8 +147,8 @@
     <div id="view-feed" class="view-section {{ 'active' if active_view == 'feed' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Organic Editorial Engine</div>
-          <h1>Feed Studio (@zigftstudio)</h1>
+          <div class="eyebrow">✦ Organic Editorial Engine</div>
+          <h1>Feed <span>Studio</span> (@zigftstudio)</h1>
           <p>Fokus pada konten feed edukasi, carousel cover, studi kasus, dan otoritas agensi.</p>
         </div>
         <div class="spec-pill">12 FEED TEMPLATES · 4:5 &amp; 1:1</div>
@@ -275,7 +278,7 @@
             <span class="preview-head-right"><span class="dot"></span> {{ feed.template_id|upper }}</span>
           </div>
           <div class="preview-stage">
-            <div class="artboard"><img src="data:image/png;base64,{{ feed_b64 }}" alt="Feed Preview"></div>
+            <div class="artboard"><img style="width:100%;height:auto;display:block" src="data:image/png;base64,{{ feed_b64 }}" alt="Feed Preview"></div>
           </div>
           <div class="preview-actions">
             <a class="download" href="data:image/png;base64,{{ feed_b64 }}" download="zigft-feed-{{ feed.template_id }}-{{ feed_slug }}.png">Download Feed PNG HD <span>↓</span></a>
@@ -290,8 +293,8 @@
     <div id="view-ads" class="view-section {{ 'active' if active_view == 'ads' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Paid Acquisition Engine</div>
-          <h1>Ads Studio (Meta Ads B2B)</h1>
+          <div class="eyebrow">✦ Paid Acquisition Engine</div>
+          <h1>Ads <span>Studio</span> (Meta Ads B2B)</h1>
           <p>Khusus materi iklan konversi dengan mockup Studio Display, Laptop 3D, iPhone, dan penawaran harga.</p>
         </div>
         <div class="spec-pill">6 ADS TEMPLATES · 4 B2B NICHES</div>
@@ -424,7 +427,7 @@
             <span class="preview-head-right"><span class="dot"></span> {{ ads.template_id|upper }}</span>
           </div>
           <div class="preview-stage">
-            <div class="artboard"><img src="data:image/png;base64,{{ ads_b64 }}" alt="Ads Preview"></div>
+            <div class="artboard"><img style="width:100%;height:auto;display:block" src="data:image/png;base64,{{ ads_b64 }}" alt="Ads Preview"></div>
           </div>
           <div class="preview-actions">
             <a class="download" href="data:image/png;base64,{{ ads_b64 }}" download="zigft-ads-{{ ads.template_id }}-{{ ads_slug }}.png">Download Ads PNG HD <span>↓</span></a>
@@ -439,8 +442,8 @@
     <div id="view-catalog" class="view-section {{ 'active' if active_view == 'catalog' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Template Directory</div>
-          <h1>Katalog 18 Layout ZIGFT Studio</h1>
+          <div class="eyebrow">✦ Template Directory</div>
+          <h1>Katalog <span>18 Layout</span> ZIGFT Studio</h1>
           <p>Pilih template di bawah ini untuk langsung membukanya di Feed Studio atau Ads Studio.</p>
         </div>
       </div>
@@ -471,8 +474,8 @@
     <div id="view-biokit" class="view-section {{ 'active' if active_view == 'biokit' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Instagram Agency Architecture</div>
-          <h1>IG Agency Kit (@zigftstudio)</h1>
+          <div class="eyebrow">✦ Instagram Agency Architecture</div>
+          <h1>IG Agency <span>Kit</span> (@zigftstudio)</h1>
           <p>Identitas Website Developer Agency, urutan pembuatan 5 Sorotan, dan Bank Caption B2B siap tempel.</p>
         </div>
         <div class="spec-pill">CATEGORY: {{ agency_kit.category|upper }}</div>
@@ -545,8 +548,8 @@
     <div id="view-settings" class="view-section {{ 'active' if active_view == 'settings' else '' }}">
       <div class="page-header">
         <div>
-          <div class="eyebrow">Dynamic Integrations · Zero Hardcode</div>
-          <h1>Settings &amp; Integrasi Sistem</h1>
+          <div class="eyebrow">✦ Dynamic Integrations · Zero Hardcode</div>
+          <h1>Settings &amp; <span>Integrasi</span> Sistem</h1>
           <p>Hubungkan AI Agent dan Cloud Storage secara dinamis tanpa menyimpan API key di dalam kode GitHub.</p>
         </div>
         <div class="spec-pill" id="settingsStatus">BROWSER LOCAL STORAGE</div>
@@ -559,7 +562,7 @@
             <div class="fields">
               <div class="field full">
                 <label>API Endpoint URL (OpenAI / Groq / OpenRouter / Gemini Compat)</label>
-                <input type="url" id="cfg_ai_url" placeholder="[https://api.openai.com/v1/chat/completions](https://api.openai.com/v1/chat/completions)">
+                <input type="url" id="cfg_ai_url" placeholder="https://api.openai.com/v1/chat/completions">
               </div>
               <div class="field">
                 <label>API Key (Tersimpan Lokal di Browser Anda)</label>
@@ -583,7 +586,7 @@
             <div class="fields">
               <div class="field full">
                 <label>Supabase Project URL</label>
-                <input type="url" id="cfg_sb_url" placeholder="[https://project-ref.supabase.co](https://project-ref.supabase.co)">
+                <input type="url" id="cfg_sb_url" placeholder="https://project-ref.supabase.co">
               </div>
               <div class="field">
                 <label>Bucket Name (Public Bucket)</label>
@@ -630,6 +633,6 @@
     window.FEED_B64 = "{{ feed_b64 }}";
     window.ADS_B64 = "{{ ads_b64 }}";
   </script>
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=8.2"></script>
 </body>
 </html>
